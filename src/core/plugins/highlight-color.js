@@ -91,7 +91,7 @@ class HighlightColor {
 		let { tr } = state;
 		let found = false
 		state.doc.descendants((node, pos) => {
-			if (node.type === schema.nodes.highlight) {
+			if (node.type === schema.nodes.highlight && node.attrs.annotation) {
 				let color = node.attrs.annotation.color;
 				if (color) {
 					let from = pos + 1;

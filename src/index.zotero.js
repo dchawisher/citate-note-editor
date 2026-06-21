@@ -99,12 +99,13 @@ class EditorInstance {
 	}
 
 	_setStyle(style) {
-		let node = document.querySelector('head > style');
+		let node = document.getElementById('zotero-custom-note-css');
 		if (!node) {
 			node = document.createElement("style");
+			node.id = 'zotero-custom-note-css';
 			document.head.appendChild(node);
 		}
-		node.innerHTML = style;
+		node.textContent = style || '';
 	}
 
 	_focusToolbar() {
@@ -320,11 +321,13 @@ class EditorInstance {
 			case 'openAnnotation': {
 				if (node.type.name === 'highlight') {
 					let annotation = node.attrs.annotation;
-					this._postMessage({
-						action: 'openAnnotation',
-						attachmentURI: annotation.attachmentURI,
-						position: annotation.position
-					});
+					if (annotation) {
+						this._postMessage({
+							action: 'openAnnotation',
+							attachmentURI: annotation.attachmentURI,
+							position: annotation.position
+						});
+					}
 				}
 				return;
 			}

@@ -28,6 +28,25 @@ function style(styles) {
 	return list.length && list.join(';') || null;
 }
 
+const LEGACY_HIGHLIGHT_CLASSES = new Set([
+	'yellow',
+	'green',
+	'blue',
+	'orange',
+	'red',
+	'pink',
+	'purple'
+]);
+
+function getLegacyHighlightClass(dom) {
+	for (let className of dom.classList) {
+		if (LEGACY_HIGHLIGHT_CLASSES.has(className)) {
+			return className;
+		}
+	}
+	return null;
+}
+
 // `padding-left` / `padding-right` style attributes are converted to `data-indent'
 function getIndent(dom) {
 	const INDENT_WIDTH = 40; // TinyMCE padding width for a single indent
@@ -402,12 +421,14 @@ export default {
 		content: '(text | hardBreak)*',
 		defining: true,
 		attrs: {
-			annotation: { default: null }
+			annotation: { default: null },
+			colorClass: { default: null }
 		},
 		parseDOM: [{
 			tag: 'span.highlight',
 			getAttrs: dom => {
 				let annotation = decodeObject(dom.getAttribute('data-annotation'));
+				let colorClass = getLegacyHighlightClass(dom);
 				if (annotation) {
 					// TODO: Remove this code at some point
 					// Removes `text` property encountered in pre-v3 schema
@@ -419,13 +440,13 @@ export default {
 						annotation.attachmentURI = annotation.uri;
 						delete annotation.uri;
 					}
-					return { annotation };
+					return { annotation, colorClass };
 				}
-				return false;
+				return { colorClass };
 			}
 		}],
 		toDOM: node => ['span', {
-			class: 'highlight',
+			class: ['highlight', node.attrs.colorClass].filter(Boolean).join(' '),
 			'data-annotation': encodeObject(node.attrs.annotation)
 		}, 0]
 	},

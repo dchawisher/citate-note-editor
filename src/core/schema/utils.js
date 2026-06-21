@@ -146,7 +146,7 @@ export function buildClipboardSerializer(provider, schema, metadata) {
 					}
 				}
 				return ['span', {
-					class: 'highlight',
+					class: ['highlight', node.attrs.colorClass].filter(Boolean).join(' '),
 					'data-annotation': annotation && encodeObject(annotation)
 				}, 0];
 			}

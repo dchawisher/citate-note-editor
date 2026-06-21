@@ -1,4 +1,4 @@
-import { formatCitation } from '../utils';
+import { encodeObject, formatCitation } from '../utils';
 
 class HighlightView {
 	constructor(node, view, getPos, options) {
@@ -6,15 +6,28 @@ class HighlightView {
 		this.options = options;
 		
 		this.dom = document.createElement('span');
-		this.dom.className = 'highlight';
 		this.contentDOM = this.dom;
 		
+		this.updateAttributes();
 		this.updateCitation();
+	}
+
+	updateAttributes() {
+		let annotation = this.node.attrs.annotation;
+		this.dom.className = ['highlight', this.node.attrs.colorClass].filter(Boolean).join(' ');
+
+		let encodedAnnotation = encodeObject(annotation);
+		if (encodedAnnotation) {
+			this.dom.setAttribute('data-annotation', encodedAnnotation);
+		}
+		else {
+			this.dom.removeAttribute('data-annotation');
+		}
 	}
 	
 	updateCitation() {
 		let formattedCitation = '';
-		if (this.node.attrs.annotation.citationItem) {
+		if (this.node.attrs.annotation && this.node.attrs.annotation.citationItem) {
 			try {
 				let citationItem = JSON.parse(JSON.stringify(this.node.attrs.annotation.citationItem));
 				let citation = {
@@ -44,6 +57,7 @@ class HighlightView {
 			return false;
 		}
 		this.node = node;
+		this.updateAttributes();
 		this.updateCitation();
 		return true;
 	}
