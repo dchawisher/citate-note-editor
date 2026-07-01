@@ -4,21 +4,21 @@
 
 - `div[data-schema-version]` container must never be removed, although it's a hack that allows `data-schema-version` to
   survive TinyMCE based editor
-- `zotero-note-editor` must never save the opened note without user triggered note modification
+- `citate-note-editor` must never save the opened note without user triggered note modification
 - Image attachments can be affected by schema changes
-- As long as sync cut-off is not applied to all TinyMCE based Zotero versions, the new schema must never introduce
+- As long as sync cut-off is not applied to all TinyMCE based Citate versions, the new schema must never introduce
   elements or attributes not listed in TinyMCE valid elements list below
 - `data-schema-version` increase forces all `< data-schema-version`
   clients to open the note in read-only mode and prevent wiping new data introduced in the newer editor
 - `data-schema-version` must be increased every time the schema output is affected, although not necessary when only the
   importing part is modified
-- `data-schema-version` can be increased without doing TinyMCE based Zotero cut-off to older clients, although that
+- `data-schema-version` can be increased without doing TinyMCE based Citate cut-off to older clients, although that
   means only very old and very new clients can modify the note
 - Any future schema must be able to import any previously produced note
 
 ## Examples
 
-| Case | Cut-off TinyMCE based Zotero | Increase `data-schema-version` (and force read-only) | Comment |
+| Case | Cut-off TinyMCE based Citate | Increase `data-schema-version` (and force read-only) | Comment |
 | --- | --- | --- | --- |
 | `codeBlock` gets a new attribute called `data-language` | no | yes |  |
 | Introduce `<s>` element | yes | no |  |

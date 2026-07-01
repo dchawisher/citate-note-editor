@@ -13,7 +13,7 @@ bundle.addResource(new FluentResource(zotero));
 bundle.addResource(new FluentResource(reader));
 
 if (__BUILD__ !== 'zotero') {
-	bundle.addResource(new FluentResource('-app-name = Zotero'));
+	bundle.addResource(new FluentResource('-app-name = Citate'));
 }
 
 export function getLocalizedString(key, args = {}) {
